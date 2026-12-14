@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register as Donor — LifeDrop</title>
+  <meta name="description" content="Register as a blood donor with LifeDrop. Quick 5-minute registration to save lives.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .reg-container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .reg-step { transition: opacity 0.4s ease; }
+
+    .success-box {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .success-icon {
+      font-size: 72px;
+      display: block;
+      margin-bottom: 20px;
+    }
+    .success-box h2 { font-size: 1.8rem; margin-bottom: 12px; }
+    .success-box p { color: var(--text-muted); max-width: 380px; margin: 0 auto 28px; }
+
+    .tip-card {
+      background: var(--primary-glow-soft);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 500px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="toast-container" class="toast-container"></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo"><div class="drop"></div>LifeDrop</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="search.html">Find Donor</a></li>
+    <li><a href="register.html" class="active">Register</a></li>
+    <li><a href="request.html">Request Blood</a></li>
+    <li><a href="guidelines.html">Guidelines</a></li>
+    <li><a href="donors-wall.html">Our Heroes</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="register.html" class="nav-cta">Donate Now</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-wrapper">
+
+  <div class="page-hero">
+    <div class="section-tag" style="display:inline-flex;margin-bottom:16px">🩸 Become a Donor</div>
+    <h1>Register as a <span class="gradient-text">Blood Donor</span></h1>
+    <p>Join thousands of heroes. Your registration takes 5 minutes and could save 3 lives.</p>
+  </div>
+
+  <div class="reg-container">
+
+    <!-- Step Indicator -->
+    <div class="steps-indicator">
+      <div class="step-item active" id="si-1">
+        <div class="step-circle">1</div>
+        <span class="step-label">Your Details</span>
+      </div>
+      <div class="step-line" id="sl-1"></div>
+      <div class="step-item" id="si-2">
+        <div class="step-circle">2</div>
+        <span class="step-label">Registered!</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Form -->
+    <div id="step-1" class="reg-step card">
+      <form id="registerForm" novalidate>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="regName">Full Name *</label>
+            <input type="text" id="regName" name="name" placeholder="e.g. Ravi Kumar" required>
+          </div>
+          <div class="form-group">
+            <label for="regBlood">Blood Group *</label>
+            <select id="regBlood" name="blood" required>
+              <option value="">Select Blood Group</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+              <option>O+</option><option>O-</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="regDob">Date of Birth *</label>
+            <input type="date" id="regDob" name="dob" required>
+          </div>
+          <div class="form-group">
+            <label for="regAge">Age *</label>
+            <input type="number" id="regAge" name="age" placeholder="Auto-filled from DOB" min="18" max="65" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="regCity">City *</label>
+            <input type="text" id="regCity" name="city" placeholder="e.g. Chennai" required>
+          </div>
+          <div class="form-group">
+            <label for="regPlace">Area / Place</label>
+            <input type="text" id="regPlace" name="place" placeholder="e.g. Anna Nagar">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regLocation">Full Location / Address</label>
+          <input type="text" id="regLocation" name="location" placeholder="e.g. 14, Main Street, Anna Nagar, Chennai">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="regEmail">Email Address *</label>
+            <input type="email" id="regEmail" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="regPhone">Phone Number *</label>
+            <input type="tel" id="regPhone" name="phone" placeholder="10-digit number" maxlength="10" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regAvailable">Availability Status</label>
+          <select id="regAvailable" name="available">
+            <option value="Available">✅ Available to Donate</option>
+            <option value="Not Available">❌ Not Available Currently</option>
+          </select>
+        </div>
+
+        <div class="tip-card">
+          <span>💡</span>
+          <span>By registering, you agree to be contacted by individuals in need of your blood type. Your information will be stored securely.</span>
+        </div>
+
+        <button type="submit" id="registerBtn" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:24px;padding:16px">
+          🩸 Register as Donor
+        </button>
+
+        <p style="text-align:center;color:var(--text-muted);font-size:0.8rem;margin-top:14px">
+          Already registered? <a href="login.html" style="color:var(--primary-light)">Login here</a>
+        </p>
+      </form>
+    </div>
+
+    <!-- Step 2: Success -->
+    <div id="step-2" class="reg-step card" style="display:none">
+      <div class="success-box">
+        <span class="success-icon" id="successIcon">🩸</span>
+        <h2>You're a <span class="gradient-text">Hero!</span></h2>
+        <p>You have been successfully registered as a blood donor. Thank you for your generosity — you could save up to 3 lives!</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+          <a href="search.html" class="btn btn-outline">Find Other Donors</a>
+          <a href="index.html" class="btn btn-primary">Go to Home 🏠</a>
+        </div>
+        <div class="tip-card" style="margin-top:28px;text-align:left">
+          <span>📱</span>
+          <span>Other donors can now find and contact you through the Search page whenever they need blood.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-bottom" style="border-top:none;padding-top:0;justify-content:center">
+    <span style="color:var(--text-muted);font-size:0.8rem">© 2026 LifeDrop — Saving lives, one drop at a time ❤️</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>

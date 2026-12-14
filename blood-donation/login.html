@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — LifeDrop</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .login-wrapper {
+      min-height: calc(100vh - 72px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .login-logo {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--glass-border-soft);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="drop"></div>LifeDrop
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="search.html">Find Donor</a></li>
+      <li><a href="register.html">Register</a></li>
+      <li><a href="request.html">Request Blood</a></li>
+      <li><a href="guidelines.html">Guidelines</a></li>
+      <li><a href="donors-wall.html">Our Heroes</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="register.html" class="nav-cta">Donate Now</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="login-wrapper">
+      <div class="login-card card">
+        <div class="login-logo">
+          <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px">
+            <div class="drop" style="width:32px;height:32px"></div>
+            <span style="font-family:'Outfit',sans-serif;font-weight:800;font-size:1.3rem">LifeDrop</span>
+          </div>
+          <p style="color:var(--text-muted);font-size:0.875rem">Welcome back, hero 🩸</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" required>
+          </div>
+          <button type="submit" class="btn btn-primary" id="loginBtn"
+            style="width:100%;justify-content:center;padding:14px;margin-top:6px">
+            Login with Email
+          </button>
+        </form>
+
+        <div class="divider">or</div>
+
+        <p style="text-align:center;font-size:0.875rem;color:var(--text-muted)">
+          New to LifeDrop? <a href="register.html" style="color:var(--primary-light);font-weight:600">Register as Donor
+            →</a>
+        </p>
+        <p style="text-align:center;font-size:0.875rem;color:var(--text-muted);margin-top:10px">
+          Need blood urgently? <a href="search.html" style="color:var(--primary-light);font-weight:600">Find a Donor</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    // ⚠️ REPLACE THIS URL WITH YOUR ACTUAL WEBHOOK URL
+    const WEBHOOK_URL = 'http://localhost:5678/webhook/login-donor';
+
+    document.getElementById('loginForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById('loginEmail').value.trim();
+      if (!email) {
+        toast('Please enter your email address.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      btn.textContent = 'Logging in...';
+
+      try {
+        const response = await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email })
+        });
+
+        if (response.ok) {
+          toast('Login successful! Redirecting... 🩸', 'success');
+          setTimeout(() => { window.location.href = 'search.html'; }, 1500);
+          return;
+        } else {
+          toast('Login failed. Please try again.', 'error');
+        }
+      } catch (err) {
+        toast('Could not reach the server. Please check your connection.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Login with Email';
+      }
+    });
+  </script>
+</body>
+
+</html>

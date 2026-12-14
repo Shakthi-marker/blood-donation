@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donor Guidelines — LifeDrop</title>
+  <meta name="description" content="Complete guidelines for blood donors — eligibility, requirements, preparation tips, and FAQs.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .guidelines-container { max-width: 820px; margin: 0 auto; padding: 0 20px 80px; }
+    .eligibility-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 40px; }
+    .elig-card { background: var(--bg-surface); border: 1px solid var(--glass-border-soft); border-radius: var(--radius-md); padding: 20px; }
+    .elig-card .elig-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .elig-card h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+    .elig-card p { font-size: 0.82rem; color: var(--text-muted); }
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .checklist li { display: flex; gap: 12px; align-items: flex-start; font-size: 0.9rem; color: var(--text-secondary); }
+    .checklist li::before { content: '✓'; color: #68D391; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .xlist li::before { content: '✗'; color: var(--primary-light); }
+  </style>
+</head>
+<body>
+
+<div id="toast-container" class="toast-container"></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo"><div class="drop"></div>LifeDrop</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="search.html">Find Donor</a></li>
+    <li><a href="register.html">Register</a></li>
+    <li><a href="request.html">Request Blood</a></li>
+    <li><a href="guidelines.html" class="active">Guidelines</a></li>
+    <li><a href="donors-wall.html">Our Heroes</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="register.html" class="nav-cta">Donate Now</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-wrapper">
+
+  <div class="page-hero">
+    <div class="section-tag" style="display:inline-flex;margin-bottom:16px">📋 Guidelines</div>
+    <h1>Donor <span class="gradient-text">Guidelines</span></h1>
+    <p>Everything you need to know before, during, and after donating blood. Safe, simple, and life-saving.</p>
+  </div>
+
+  <div class="guidelines-container">
+
+    <!-- Quick Eligibility Cards -->
+    <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:20px">Quick Eligibility Check</h2>
+    <div class="eligibility-grid">
+      <div class="elig-card reveal">
+        <div class="elig-icon">🎂</div>
+        <h4>Age</h4>
+        <p>18 to 65 years old</p>
+      </div>
+      <div class="elig-card reveal">
+        <div class="elig-icon">⚖️</div>
+        <h4>Weight</h4>
+        <p>Minimum 50 kg (110 lbs)</p>
+      </div>
+      <div class="elig-card reveal">
+        <div class="elig-icon">💉</div>
+        <h4>Hemoglobin</h4>
+        <p>Men ≥ 12.5 g/dL, Women ≥ 12 g/dL</p>
+      </div>
+      <div class="elig-card reveal">
+        <div class="elig-icon">🩺</div>
+        <h4>Health</h4>
+        <p>Must be in good general health</p>
+      </div>
+      <div class="elig-card reveal">
+        <div class="elig-icon">⏱️</div>
+        <h4>Frequency</h4>
+        <p>Every 56 days (whole blood)</p>
+      </div>
+      <div class="elig-card reveal">
+        <div class="elig-icon">💊</div>
+        <h4>Medications</h4>
+        <p>No blood thinners in last 48h</p>
+      </div>
+    </div>
+
+    <!-- FAQ Accordion -->
+    <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:20px">Frequently Asked Questions</h2>
+
+    <div class="accordion-item open reveal">
+      <button class="accordion-header">
+        Who can donate blood?
+        <span class="accordion-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </button>
+      <div class="accordion-body">
+        Any healthy individual aged 18–65, weighing at least 50 kg, with no major medical conditions can donate blood. You must not have donated whole blood in the last 56 days and should not be on blood-thinning medications.
+      </div>
+    </div>
+
+    <div class="accordion-item reveal">
+      <button class="accordion-header">
+        Is blood donation safe? Does it hurt?
+        <span class="accordion-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </button>
+      <div class="accordion-body">
+        Blood donation is completely safe. Sterile, single-use equipment is used for every donation — there is zero risk of infection. You might feel a brief pinch when the needle is inserted, but the process is largely painless. Most people feel fine immediately after.
+      </div>
+    </div>
+
+    <div class="accordion-item reveal">
+      <button class="accordion-header">
+        How long does the donation process take?
+        <span class="accordion-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </button>
+      <div class="accordion-body">
+        The actual blood collection takes only 8–10 minutes. Including registration, screening, and post-donation rest, the entire process takes about 45–60 minutes at a blood bank or donation camp.
+      </div>
+    </div>
+
+    <div class="accordion-item reveal">
+      <button class="accordion-header">
+        How often can I donate?
+        <span class="accordion-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </button>
+      <div class="accordion-body">
+        Whole blood donors can donate every 56 days (about every 3 months). Platelet donors can donate more frequently — up to 24 times per year. Plasma donors can donate every 28 days.
+      </div>
+    </div>
+
+    <div class="accordion-item reveal">
+      <button class="accordion-header">
+        What should I eat before donating?
+        <span class="accordion-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </button>
+      <div class="accordion-body">
+        Eat a nutritious meal 2–3 hours before donating. Include iron-rich foods like leafy greens, beans, and lean meats. Drink at least 500ml of water before your donation. Avoid fatty foods as they can affect blood quality.
+      </div>
+    </div>
+
+    <div class="accordion-item reveal">
+      <button class="accordion-header">
+        Who cannot donate blood?
+        <span class="accordion-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </button>
+      <div class="accordion-body">
+        You should not donate if you have: HIV, Hepatitis B or C, active cancer, recent surgery, pregnancy or breastfeeding, severe anemia, or recent tattoo/piercing (within 6 months). Consult with medical staff if unsure.
+      </div>
+    </div>
+
+    <!-- Do's and Don'ts -->
+    <div class="grid-2" style="margin-top:40px;gap:24px">
+      <div class="card reveal">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:16px;color:#68D391">✅ Before Donation — Do's</h3>
+        <ul class="checklist">
+          <li>Stay well hydrated — drink extra water</li>
+          <li>Eat a full, iron-rich meal</li>
+          <li>Get a good night's sleep</li>
+          <li>Wear comfortable, loose clothing</li>
+          <li>Bring a valid photo ID</li>
+          <li>Inform the staff of all medications</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:16px;color:var(--primary-light)">❌ Before Donation — Don'ts</h3>
+        <ul class="checklist xlist">
+          <li>Don't donate on an empty stomach</li>
+          <li>Avoid alcohol for 24 hours before</li>
+          <li>Don't smoke 2 hours before</li>
+          <li>Avoid fatty or heavy foods</li>
+          <li>Don't donate if you feel unwell</li>
+          <li>Don't take aspirin within 48 hours</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:40px">
+      <p style="color:var(--text-muted);margin-bottom:20px">Ready to make a difference?</p>
+      <a href="register.html" class="btn btn-primary btn-lg">🩸 Register as Donor Now</a>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-bottom" style="border-top:none;padding-top:0;justify-content:center">
+    <span style="color:var(--text-muted);font-size:0.8rem">© 2026 LifeDrop ❤️</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

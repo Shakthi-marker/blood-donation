@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Blood — LifeDrop</title>
+  <meta name="description" content="Submit an urgent blood request on LifeDrop and get connected with available donors quickly.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .req-container { max-width: 660px; margin: 0 auto; padding: 0 20px 80px; }
+    .urgency-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .urgency-pill {
+      padding: 8px 18px;
+      border-radius: 50px;
+      border: 1.5px solid var(--glass-border-soft);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: 'Inter', sans-serif;
+    }
+    .urgency-pill:hover, .urgency-pill.selected { border-color: var(--primary); background: var(--primary-glow-soft); color: var(--primary-light); }
+    .urgency-pill.critical { border-color: var(--primary); color: var(--primary-light); }
+    .urgency-pill.critical.selected { background: rgba(229,62,62,0.25); }
+    .info-banner { display: flex; gap: 14px; align-items: flex-start; background: var(--primary-glow-soft); border: 1px solid var(--glass-border); border-radius: var(--radius-md); padding: 18px; margin-bottom: 24px; }
+    .success-request { text-align: center; padding: 50px 20px; display: none; }
+  </style>
+</head>
+<body>
+
+<div id="toast-container" class="toast-container"></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo"><div class="drop"></div>LifeDrop</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="search.html">Find Donor</a></li>
+    <li><a href="register.html">Register</a></li>
+    <li><a href="request.html" class="active">Request Blood</a></li>
+    <li><a href="guidelines.html">Guidelines</a></li>
+    <li><a href="donors-wall.html">Our Heroes</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="register.html" class="nav-cta">Donate Now</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-wrapper">
+
+  <div class="page-hero">
+    <div class="section-tag" style="display:inline-flex;margin-bottom:16px">🚨 Emergency</div>
+    <h1>Request <span class="gradient-text">Blood Donation</span></h1>
+    <p>Fill in the details below and we'll help connect you with available donors in your area.</p>
+  </div>
+
+  <div class="req-container">
+
+    <div class="info-banner">
+      <span style="font-size:1.3rem;flex-shrink:0">🚨</span>
+      <div>
+        <strong style="font-size:0.9rem;display:block;margin-bottom:4px">Life-threatening emergency?</strong>
+        <p style="color:var(--text-muted);font-size:0.83rem;margin:0">Call the National Blood Bank helpline: <a href="tel:104" style="color:var(--primary-light);font-weight:700">104</a> or Emergency: <a href="tel:112" style="color:var(--primary-light);font-weight:700">112</a></p>
+      </div>
+    </div>
+
+    <div class="card" id="requestCard">
+      <form id="requestForm" novalidate>
+
+        <div class="form-group">
+          <label for="reqName">Patient / Requester Name *</label>
+          <input type="text" id="reqName" placeholder="Patient's full name" required>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="form-group">
+            <label for="reqBlood">Blood Group Needed *</label>
+            <select id="reqBlood" required>
+              <option value="">Select Blood Group</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+              <option>O+</option><option>O-</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reqUnits">Units Required</label>
+            <input type="number" id="reqUnits" placeholder="e.g. 2" min="1" max="10" value="1">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reqHospital">Hospital / Location *</label>
+          <input type="text" id="reqHospital" placeholder="e.g. Apollo Hospital, Chennai" required>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="form-group">
+            <label for="reqPhone">Contact Number *</label>
+            <input type="tel" id="reqPhone" placeholder="10-digit number" maxlength="10" required>
+          </div>
+          <div class="form-group">
+            <label for="reqDate">Required By</label>
+            <input type="date" id="reqDate">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Urgency Level *</label>
+          <div class="urgency-pills">
+            <button type="button" class="urgency-pill" data-level="routine">🟢 Routine</button>
+            <button type="button" class="urgency-pill" data-level="urgent">🟡 Urgent (24h)</button>
+            <button type="button" class="urgency-pill critical selected" data-level="critical">🔴 Critical (Now)</button>
+          </div>
+          <input type="hidden" id="reqUrgency" value="critical">
+        </div>
+
+        <div class="form-group">
+          <label for="reqNotes">Additional Notes</label>
+          <textarea id="reqNotes" placeholder="Any additional context e.g. surgery type, patient condition..." rows="3"></textarea>
+        </div>
+
+        <button type="submit" id="requestBtn" class="btn btn-primary" style="width:100%;justify-content:center;padding:15px;margin-top:8px">
+          🚨 Submit Blood Request
+        </button>
+
+      </form>
+    </div>
+
+    <div class="success-request card" id="successRequest">
+      <div style="font-size:64px;margin-bottom:20px">✅</div>
+      <h2>Request Submitted!</h2>
+      <p style="color:var(--text-muted);max-width:380px;margin:12px auto 28px">Your blood request has been recorded. In the meantime, try searching our live donor database below.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="search.html" class="btn btn-primary">🔍 Search Donors Now</a>
+        <a href="index.html" class="btn btn-outline">Go Home</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-bottom" style="border-top:none;padding-top:0;justify-content:center">
+    <span style="color:var(--text-muted);font-size:0.8rem">© 2026 LifeDrop ❤️</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // Urgency pill selection
+  document.querySelectorAll('.urgency-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.urgency-pill').forEach(p => p.classList.remove('selected'));
+      pill.classList.add('selected');
+      document.getElementById('reqUrgency').value = pill.dataset.level;
+    });
+  });
+
+  document.getElementById('requestForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const name = document.getElementById('reqName').value.trim();
+    const blood = document.getElementById('reqBlood').value;
+    const phone = document.getElementById('reqPhone').value.trim();
+    const hospital = document.getElementById('reqHospital').value.trim();
+
+    if (!name || !blood || !phone || !hospital) {
+      toast('Please fill all required fields.', 'error'); return;
+    }
+    if (!/^\d{10}$/.test(phone)) { toast('Phone must be 10 digits.', 'error'); return; }
+
+    const btn = document.getElementById('requestBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Submitting...';
+
+    // Simulate submit (connect to n8n webhook if you add one for requests)
+    await new Promise(r => setTimeout(r, 1200));
+
+    document.getElementById('requestCard').style.display = 'none';
+    const succ = document.getElementById('successRequest');
+    succ.style.display = 'block';
+    succ.style.animation = 'fadeInUp 0.5s ease both';
+    toast('Blood request submitted successfully!', 'success');
+  });
+</script>
+</body>
+</html>
