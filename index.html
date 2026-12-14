@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeDrop — Blood Donation System | Save Lives</title>
+  <meta name="description" content="LifeDrop connects blood donors with recipients across India. Register as a donor or find a donor near you instantly.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .feature-icon {
+      width: 52px; height: 52px;
+      background: var(--primary-glow-soft);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .feature-card p  { color: var(--text-muted); font-size: 0.875rem; line-height: 1.6; }
+
+    .cta-section {
+      background: linear-gradient(135deg, rgba(229,62,62,0.12), rgba(229,62,62,0.04));
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 70px 5%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '🩸';
+      position: absolute;
+      font-size: 120px;
+      opacity: 0.06;
+      top: -10px; right: 40px;
+    }
+    .cta-section h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 14px; }
+    .cta-section p  { color: var(--text-muted); margin-bottom: 32px; max-width: 460px; margin-left: auto; margin-right: auto; }
+
+    .blood-type-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .blood-type-item {
+      width: 70px; height: 70px;
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border-soft);
+      border-radius: var(--radius-md);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--primary-light);
+      cursor: default;
+      transition: var(--transition);
+    }
+    .blood-type-item:hover {
+      background: var(--primary-glow-soft);
+      border-color: var(--glass-border);
+      transform: translateY(-3px);
+    }
+    .blood-type-item span { font-size: 0.65rem; color: var(--text-muted); font-weight: 400; margin-top: 2px; }
+
+    .process-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .process-num {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: white;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px var(--primary-glow);
+    }
+    .process-content h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+    .process-content p  { color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+<!-- Toast Container -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- Navigation -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">
+    <div class="drop"></div>
+    LifeDrop
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="search.html">Find Donor</a></li>
+    <li><a href="register.html">Register</a></li>
+    <li><a href="request.html">Request Blood</a></li>
+    <li><a href="guidelines.html">Guidelines</a></li>
+    <li><a href="donors-wall.html">Our Heroes</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="register.html" class="nav-cta">Donate Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="animate-heartbeat">🩸</span>
+        Every Drop Saves a Life
+      </div>
+      <h1>Be the <span class="gradient-text">Lifeline</span><br>Someone Needs</h1>
+      <p>Join thousands of registered blood donors across India. Find compatible donors instantly, register in minutes, and help save lives — one drop at a time.</p>
+      <div class="hero-actions">
+        <a href="register.html" class="btn btn-primary btn-lg">🩸 Register as Donor</a>
+        <a href="search.html" class="btn btn-outline btn-lg">🔍 Find a Donor</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <canvas id="bloodCanvas"></canvas>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section-sm" style="padding-top:0">
+    <div class="stats-bar reveal">
+      <div class="stat-item">
+        <span class="stat-number" data-counter="2847" data-suffix="+">0</span>
+        <div class="stat-label">Registered Donors</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-counter="48" data-suffix="+">0</span>
+        <div class="stat-label">Cities Covered</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-counter="1203" data-suffix="+">0</span>
+        <div class="stat-label">Lives Saved</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOOD TYPES -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-tag">🩸 All Blood Types</div>
+      <h2 class="section-title">We Have Donors for <span class="gradient-text">Every Blood Group</span></h2>
+      <p class="section-subtitle">Our network covers all 8 major blood types across India</p>
+    </div>
+    <div class="blood-type-grid reveal">
+      <div class="blood-type-item">A+<span>Common</span></div>
+      <div class="blood-type-item">A-<span>Rare</span></div>
+      <div class="blood-type-item">B+<span>Common</span></div>
+      <div class="blood-type-item">B-<span>Rare</span></div>
+      <div class="blood-type-item">AB+<span>Universal</span></div>
+      <div class="blood-type-item">AB-<span>Very Rare</span></div>
+      <div class="blood-type-item">O+<span>Most Common</span></div>
+      <div class="blood-type-item">O-<span>Universal</span></div>
+    </div>
+    <div style="text-align:center;margin-top:32px">
+      <a href="search.html" class="btn btn-primary">Find Donors →</a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" style="background: var(--bg-surface); border-top: 1px solid var(--glass-border-soft); border-bottom: 1px solid var(--glass-border-soft);">
+    <div class="section-header">
+      <div class="section-tag">⚡ Quick & Easy</div>
+      <h2 class="section-title">How <span class="gradient-text">LifeDrop</span> Works</h2>
+    </div>
+    <div class="grid-2" style="max-width:900px;margin:0 auto;gap:48px;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <div class="process-step reveal">
+          <div class="process-num">1</div>
+          <div class="process-content">
+            <h4>Register as a Donor</h4>
+            <p>Fill in your details including blood group, city, and contact info. Submit the form and you're registered.</p>
+          </div>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-num">2</div>
+          <div class="process-content">
+            <h4>Search for Donors</h4>
+            <p>Anyone in need can search by blood group and city to instantly find matching available donors.</p>
+          </div>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-num">3</div>
+          <div class="process-content">
+            <h4>Connect & Donate</h4>
+            <p>Contact the matched donor directly using the provided phone number or email for coordination.</p>
+          </div>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-num">4</div>
+          <div class="process-content">
+            <h4>Save Lives ❤️</h4>
+            <p>Every donation matters. Your contribution can save up to 3 lives and inspire others.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card reveal" style="text-align:center;padding:40px">
+        <div style="font-size:80px;margin-bottom:20px" class="animate-float">🩸</div>
+        <h3 style="font-size:1.2rem;margin-bottom:10px">Ready to be a Hero?</h3>
+        <p style="color:var(--text-muted);font-size:0.875rem;margin-bottom:24px">It only takes 5 minutes to register and you could save someone's life.</p>
+        <a href="register.html" class="btn btn-primary" style="width:100%;justify-content:center">Register Now →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-tag">✨ Features</div>
+      <h2 class="section-title">Everything You <span class="gradient-text">Need</span></h2>
+    </div>
+    <div class="grid-3">
+      <div class="card feature-card reveal">
+        <div class="feature-icon">🔍</div>
+        <h3>Smart Search</h3>
+        <p>Filter donors by blood group, city, and location to find the closest available match instantly.</p>
+      </div>
+      <div class="card feature-card reveal">
+        <div class="feature-icon">📋</div>
+        <h3>Easy Registration</h3>
+        <p>Simple one-page form to register as a donor. Your data is safely stored and always private.</p>
+      </div>
+      <div class="card feature-card reveal">
+        <div class="feature-icon">🚨</div>
+        <h3>Emergency Requests</h3>
+        <p>Submit urgent blood requests and our system will help connect you with nearby donors fast.</p>
+      </div>
+      <div class="card feature-card reveal">
+        <div class="feature-icon">📞</div>
+        <h3>Direct Contact</h3>
+        <p>Donor phone numbers and emails are displayed directly so you can coordinate without delays.</p>
+      </div>
+      <div class="card feature-card reveal">
+        <div class="feature-icon">🏆</div>
+        <h3>Heroes Wall</h3>
+        <p>Celebrate donors who have made a difference. Their stories inspire thousands more to give.</p>
+      </div>
+      <div class="card feature-card reveal">
+        <div class="feature-icon">📊</div>
+        <h3>Live Database</h3>
+        <p>Powered by Google Sheets — donors are added in real time and search results are always fresh.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section class="section">
+    <div class="cta-section reveal">
+      <h2>Someone Needs Your Blood <span class="gradient-text">Right Now</span></h2>
+      <p>Blood cannot be manufactured. It can only come from generous people like you. Join our community today.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <a href="register.html" class="btn btn-primary btn-lg">🩸 Become a Donor</a>
+        <a href="search.html" class="btn btn-outline btn-lg">🔍 Find Blood Now</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="margin-bottom:0">
+        <div class="drop"></div>
+        LifeDrop
+      </a>
+      <p>Connecting blood donors with those in need across India. Every donation is a gift of life.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="search.html">Find Donor</a></li>
+        <li><a href="request.html">Request Blood</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <ul>
+        <li><a href="guidelines.html">Donor Guidelines</a></li>
+        <li><a href="donors-wall.html">Our Heroes</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Emergency</h4>
+      <ul>
+        <li><a href="tel:104">104 (Blood Bank)</a></li>
+        <li><a href="tel:112">112 (Emergency)</a></li>
+        <li><a href="request.html">Request Urgently</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 LifeDrop. Saving lives, one drop at a time. ❤️</span>
+    <span>Built with n8n + Google Sheets</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
